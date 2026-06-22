@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Stop-Job *)",
+      "PowerShell($php = \"C:\\\\xampp\\\\php\\\\php.exe\"; if \\(Test-Path $php\\) { & $php -r \"echo password_hash\\('bat@admin123', PASSWORD_DEFAULT\\), PHP_EOL, password_hash\\('cliente123', PASSWORD_DEFAULT\\), PHP_EOL, password_hash\\('visitante123', PASSWORD_DEFAULT\\), PHP_EOL;\" } else { \"php not found\" })",
+      "PowerShell(Remove-Item *)",
+      "PowerShell($mysql = \"C:\\\\xampp\\\\mysql\\\\bin\\\\mysql.exe\"; if \\(-not \\(Test-Path $mysql\\)\\) { \"mysql.exe NAO encontrado em C:\\\\xampp\\\\mysql\\\\bin\"; exit 1 }; & $mysql -u root -h 127.0.0.1 -e \"SHOW DATABASES;\" 2>&1)",
+      "PowerShell($paths = @\\(\"C:\\\\Program Files\\\\Git\\\\cmd\\\\git.exe\",\"C:\\\\Program Files \\(x86\\)\\\\Git\\\\cmd\\\\git.exe\",\"$env:LOCALAPPDATA\\\\Programs\\\\Git\\\\cmd\\\\git.exe\"\\); foreach \\($p in $paths\\) { if \\(Test-Path $p\\) { Write-Output \"FOUND: $p\" } else { Write-Output \"missing: $p\" } }; Write-Output \"---winget check---\"; \\(Get-Command winget -ErrorAction SilentlyContinue\\).Source)",
+      "PowerShell(winget install *)",
+      "PowerShell($gitPath = \"C:\\\\Program Files\\\\Git\\\\cmd\\\\git.exe\"; if \\(Test-Path $gitPath\\) { & $gitPath --version } else { Write-Output \"not at default path\" })"
+    ]
+  }
+}
